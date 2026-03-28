@@ -1,0 +1,73 @@
+============================================================
+FEATURE ENGINEERING SUMMARY
+============================================================
+
+Input rows        : 2600
+Session rows      : 732
+Date range        : 2025-06-11 to 2025-08-10
+
+--- Attendance (per session, per section) ---
+Min attendance    : 72
+Max attendance    : 124
+Mean attendance   : 98.8
+Section cap       : 125
+
+--- Waste Rate ---
+Min waste rate    : 0.8%
+Max waste rate    : 42.4%
+Mean waste rate   : 21.0%
+
+--- Weekend Effect ---
+Avg attendance weekend : 97.8
+Avg attendance weekday : 99.2
+Drop on weekends       : 1.4%
+
+--- Rath Yatra Effect ---
+Rath Yatra avg attendance : 96.8
+Normal day avg attendance  : 98.8
+
+--- Semester Break vs Back-to-College ---
+Avg waste during break     : 9.41 kg
+Avg waste after return     : 8.86 kg
+
+--- Flag Counts (sessions) ---
+  is_weekend                    : 216 sessions
+  is_rath_yatra                 : 12 sessions
+  is_semester_break             : 360 sessions
+  is_back_to_college            : 120 sessions
+  is_high_absence_day           : 228 sessions
+
+--- Sample rows (session_dataset) ---
+      Date      Meal Canteen_Section  Waste_Weight_kg  estimated_attendance  is_weekend  is_rath_yatra  waste_lag_1  waste_rolling_3
+2025-06-11 Breakfast               A            10.77                    94           0              0          NaN              NaN
+2025-06-11 Breakfast               B             6.60                   106           0              0          NaN              NaN
+2025-06-11 Breakfast               C            12.90                    88           0              0          NaN              NaN
+2025-06-11 Breakfast               D            13.13                    87           0              0          NaN              NaN
+2025-06-11    Dinner               A            10.96                    94           0              0          NaN              NaN
+2025-06-11    Dinner               B             9.91                    97           0              0          NaN              NaN
+2025-06-11    Dinner               C             7.05                   105           0              0          NaN              NaN
+2025-06-11    Dinner               D            12.57                    89           0              0          NaN              NaN
+2025-06-11     Lunch               A             8.17                   102           0              0          NaN              NaN
+2025-06-11     Lunch               B            10.34                    95           0              0          NaN              NaN
+
+--- Features ready for ML model ---
+Total features    : 16
+  • day_of_week
+  • month
+  • week_of_month
+  • is_weekend
+  • is_rath_yatra
+  • is_independence_day
+  • is_semester_break
+  • is_back_to_college
+  • is_high_absence_day
+  • meal_encoded
+  • food_category_encoded
+  • item_popularity_score
+  • waste_lag_1
+  • waste_lag_7
+  • waste_rolling_3
+  • attendance_lag_1
+
+Target variable   : estimated_attendance (session_dataset.csv)
+Secondary target  : Waste_Weight_kg (for waste prediction model)
